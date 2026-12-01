@@ -40,11 +40,11 @@ It is intentionally short, opinionated, and seed-oriented — not a feature wish
 - **M-5** — Interactive pair picker for `/twins:run` (#56).
 - **M-6** — Configurable Japanese/English synthesis prompt language (`schema.ts`, `runner.ts`, DOT-2605).
 - **M-7** — Typed `twins_run` tool return (DOT-1729).
+- **M-8** — Neutral English `/twins:run` completion message (`extensions/index.ts`, `tests/twins-run-completion.test.mjs`, DOT-4471).
 
 ### Known housekeeping (low priority)
 
 - Registry/release freshness needs an explicit check before selecting a release seed; it is not available from this local checkout alone.
-- `extensions/index.ts` still hardcodes a Japanese completion string (`"完了"`) in `/twins:run` — see M-8.
 - `docs/architecture.md` is still absent; the flow is described below as M-9.
 
 ---
@@ -90,9 +90,24 @@ Seeds are tagged by area: `docs` · `tests` · `refactor` · `feature` · `chore
 
 | ID | Title | Area | Est. | Target | Why now |
 |---|---|---|---|---|---|
-| M-8 | Localize `/twins:run` completion message | chore | ~30m | next seed | Hardcoded `"完了"` is inconsistent with the package's English-facing documentation. |
 | M-9 | Add `docs/architecture.md` (run → synthesize flow) | docs | ~45–60m | next seed | New contributors lack a one-page map of `extensions/` → `lib/runner.ts` → synthesis. |
 | M-10 | Verify registry/package release freshness before a version bump | chore | ~30m | next seed | Repository metadata and registry state can drift; record the check before planning release work. |
+| M-11 | Point `CONTRIBUTING.md` at the roadmap and test contributions | docs | ~30m | next seed | Contributors cannot find the seed roadmap or the `tests/` expectations from the contributing guide. |
+
+### Completed: M-8 — Localize `/twins:run` completion message
+
+This seed is complete; `/twins:run` now reports `Synthesis complete.` and
+[`tests/twins-run-completion.test.mjs`](tests/twins-run-completion.test.mjs) asserts
+the message and its unchanged `details`.
+
+> Historical acceptance criteria (completed; retained for traceability):
+
+Replace the hardcoded `"完了"` completion message in `/twins:run` with a neutral
+English default, or tie it to the existing synthesis language setting if appropriate.
+
+- **Why**: Visible UX inconsistency for non-Japanese users.
+- **Acceptance**: completion message is English by default; `npm run ci` green;
+  manual smoke shows the updated string.
 
 ### Completed: M-4 — Add `docs/troubleshooting.md`
 
@@ -110,15 +125,6 @@ issues (`spawn EINVAL`, child `pi` hangs), and "Both models failed". Link it fro
 - **Acceptance**: `docs/troubleshooting.md` exists and covers all four error
   classes above; README links to it; `npm run ci` green.
 
-### M-8 — Localize `/twins:run` completion message
-
-Replace the hardcoded `"完了"` completion message in `/twins:run` with a neutral
-English default, or tie it to the existing synthesis language setting if appropriate.
-
-- **Why**: Visible UX inconsistency for non-Japanese users.
-- **Acceptance**: completion message is English by default; `npm run ci` green;
-  manual smoke shows the updated string.
-
 ### M-9 — Add `docs/architecture.md`
 
 One-page overview: config load → pair resolution → parallel `runTwins` →
@@ -130,6 +136,26 @@ README Docs and optionally from CONTRIBUTING.
 - **Acceptance**: `docs/architecture.md` exists with the flow above; README
   links to it; `npm run ci` green.
 
+### M-10 — Verify registry/package release freshness before a version bump
+
+Record an explicit freshness check of the npm registry entry and the repository
+metadata before any version bump seed is promoted.
+
+- **Why**: Repository and registry state drift; the roadmap must not infer registry
+  freshness from `package.json` alone.
+- **Acceptance**: the check and its date are recorded in this roadmap's **Current
+  release status**; no release, tag or publish is created.
+
+### M-11 — Point `CONTRIBUTING.md` at the roadmap and test contributions
+
+Add a short pointer to the candidate maintenance seeds and to the `tests/`
+expectations in `CONTRIBUTING.md`.
+
+- **Why**: The contributing guide never mentions this roadmap or how tests are
+  expected to accompany behavior changes.
+- **Acceptance**: `CONTRIBUTING.md` links to `ROADMAP.md` and states the test
+  expectation; `npm run ci` green.
+
 ---
 
 ## Known technical debt (medium-term, larger than a single seed)
@@ -139,19 +165,17 @@ README Docs and optionally from CONTRIBUTING.
   fallback list accurate and do not present it as a live registry result.
 - **No per-model timeout / retry.** The runner relies entirely on a passed
   `AbortSignal`; there is no per-model timeout or single-retry on transient
-  provider errors. Worth a design pass once the current documentation seeds (M-8/M-9) land.
-- **CONTRIBUTING.md is minimal.** No pointer to this roadmap or to test-contribution
-  expectations — fold a short "maintenance seeds" pointer in on the next docs pass
-  (can piggyback on M-9).
+  provider errors. Worth a design pass once the current documentation seed (M-9) lands.
+- **CONTRIBUTING.md was minimal.** The roadmap/test pointer is tracked as M-11.
 
 ---
 
 ## Areas needing improvement
 
 - **Docs**: README and `docs/troubleshooting.md` are current; `docs/architecture.md`
-  remains the main documentation gap (M-9).
-- **Tests**: `lib/` and extension helpers are reasonably covered after M-2/M-3;
-  preserve picker coverage when changing pair selection.
+  remains the main documentation gap (M-9); the contributing pointer is M-11.
+- **Tests**: `lib/`, extension helpers and the `/twins:run` completion message are
+  covered after M-2/M-3/M-8; preserve picker coverage when changing pair selection.
 - **Examples**: `docs/examples.md` shows happy-path commands; add architecture links
   or focused error/config examples only when a seed requires them.
 
