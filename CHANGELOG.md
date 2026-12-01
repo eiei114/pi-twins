@@ -13,6 +13,7 @@ This project follows semantic versioning.
 
 ### Changed
 
+- Replace the hardcoded Japanese `完了` completion message in `/twins:run` with the neutral English `Synthesis complete.`; the message keeps its `{ kind: "run", pair, phase: "done" }` details so existing renderers are unaffected (DOT-4471).
 - Update the Pi SDK development dependencies to 1.6.0, refresh the curated Pi SDK smoke report and re-verify the actual Pi host behavior (DOT-4506).
 - Update the Pi SDK development dependencies to 1.5.2, refresh the curated Pi SDK smoke report and re-verify the actual Pi host behavior (DOT-3877).
 - Update the Pi SDK development dependencies to 1.5.0 and verify against the actual Pi host (DOT-3375).
