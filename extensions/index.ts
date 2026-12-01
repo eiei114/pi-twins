@@ -88,7 +88,7 @@ export default function (pi: ExtensionAPI) {
 
         pi.sendMessage({
           customType: "twins",
-          content: "完了",
+          content: "Synthesis complete.",
           display: true,
           details: { kind: "run", pair, phase: "done" },
         });
