@@ -6,18 +6,35 @@ This project follows semantic versioning.
 
 ## Unreleased
 
-### Fixed
-
-- Reject empty or whitespace-only `twins_run` prompts before loading configuration or contacting models (DOT-4319).
-- Report the offending field when `synthesis.mode` or `synthesis.instructions` is not a string, instead of suggesting changes to model pairs (DOT-4178).
+## [0.4.4]
 
 ### Changed
 
 - Replace the hardcoded Japanese `完了` completion message in `/twins:run` with the neutral English `Synthesis complete.`; the message keeps its `{ kind: "run", pair, phase: "done" }` details so existing renderers are unaffected (DOT-4471).
 - Update the Pi SDK development dependencies to 1.6.0, refresh the curated Pi SDK smoke report and re-verify the actual Pi host behavior (DOT-4506).
 - Update the Pi SDK development dependencies to 1.5.2, refresh the curated Pi SDK smoke report and re-verify the actual Pi host behavior (DOT-3877).
+
+### Fixed
+
+- Reject empty or whitespace-only `twins_run` prompts before loading configuration or contacting models (DOT-4319).
+- Report the offending field when `synthesis.mode` or `synthesis.instructions` is not a string, instead of suggesting changes to model pairs (DOT-4178).
+
+## [0.4.3] - 2026-11-08
+
+### Changed
+
 - Update the Pi SDK development dependencies to 1.5.0 and verify against the actual Pi host (DOT-3375).
+
+## [0.4.2] - 2026-11-02
+
+### Changed
+
 - Reduce temporary allocations when extracting model response text (DOT-2970).
+
+## [0.4.1] - 2026-10-24
+
+### Changed
+
 - Update the Pi SDK development dependencies to 1.4.0 and verify against the actual Pi host (DOT-2702).
 
 ## [0.4.0] - 2026-10-19
