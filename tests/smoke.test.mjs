@@ -42,6 +42,7 @@ test("README release flow requires a manual release after merging", () => {
   assert.doesNotMatch(commands, /push --tags/);
   assert.match(releaseSection[0], /manually run the \*\*Release \(manual\)\*\* workflow/i);
   assert.match(releaseSection[0], /\.github\/workflows\/auto-release\.yml/);
+  assert.match(releaseSection[0], /Before releasing, date the `CHANGELOG\.md` section/);
   assert.match(releaseSection[0], /Merging a PR does not create a tag or release/);
 });
 

@@ -157,7 +157,7 @@ npm version patch   # or minor / major
 git push
 ```
 
-After a version bump reaches `main`, an authorized release owner must manually run the **Release (manual)** workflow (`.github/workflows/auto-release.yml`). Merging a PR does not create a tag or release and does not publish to npm.
+After a version bump reaches `main`, an authorized release owner must manually run the **Release (manual)** workflow (`.github/workflows/auto-release.yml`). Before releasing, date the `CHANGELOG.md` section for that version and move the install pin above to the same version; `npm run ci` fails if the pin and the newest dated section disagree. Merging a PR does not create a tag or release and does not publish to npm.
 
 See [`docs/release.md`](docs/release.md) for setup details.
 
