@@ -81,6 +81,8 @@ Run `/twins:config` in Pi to create a starter `~/.pi/twins.yaml`, or write the f
 
 The IDs below are examples. Run `/twins:scan` to see the models currently available in your Pi session and use those IDs for your pairs.
 
+Each pair entry must look like `provider/model-id`. The config loader rejects an entry without a slash, with a leading or trailing slash, or empty — naming the pair and the entry index — so a mistyped line fails before any model is called instead of coming back as two model errors mid-run. See [`docs/troubleshooting.md`](docs/troubleshooting.md) for the message and the fix.
+
 ```yaml
 pairs:
   default:
