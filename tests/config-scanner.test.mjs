@@ -24,6 +24,7 @@ const {
   TwinsConfigSchema,
   TwinsRunToolParametersSchema,
 } = await import("../lib/schema.ts");
+const { runSingleModel } = await import("../lib/runner.ts");
 const { Check } = await import("typebox/schema");
 
 async function withTempConfig(content, fn) {
@@ -37,6 +38,11 @@ async function withTempConfig(content, fn) {
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+}
+
+function pairsYaml(pairName, pair) {
+  const entries = pair.map((modelId) => `    - ${JSON.stringify(modelId)}`).join("\n");
+  return `pairs:\n  ${pairName}:\n${entries}\n`;
 }
 
 test("TwinsConfigSchema accepts valid pairs", () => {
@@ -181,6 +187,81 @@ test("loadConfig rejects an incomplete pair with a repair path", async () => {
       },
     );
   });
+});
+
+for (const [index, invalidId] of [
+  [0, "claude-sonnet-4"],
+  [0, "/sonnet"],
+  [1, "anthropic/"],
+  [1, ""],
+]) {
+  test(`loadConfig rejects the pair entry ${JSON.stringify(invalidId)} with a repair path`, async () => {
+    const pair = ["anthropic/claude-sonnet-4", "google/gemini-2.5-pro"];
+    pair[index] = invalidId;
+    await withTempConfig(pairsYaml("default", pair), async (configPath) => {
+      assert.throws(
+        () => loadConfig(configPath),
+        (error) => {
+          assert.ok(error.message.startsWith(`Invalid pi-twins config at ${configPath}:`));
+          assert.ok(
+            error.message.includes(`expected "pairs.default[${index}]" to be a provider/model id`),
+          );
+          assert.ok(error.message.includes(`got "${invalidId}"`));
+          assert.match(error.message, /\/twins:scan/);
+          assert.ok(error.message.includes(`update ${configPath}`));
+          assert.doesNotMatch(error.message, /~\/\.pi\/twins\.yaml/);
+          return true;
+        },
+      );
+    });
+  });
+}
+
+test("loadConfig names the pair that holds an invalid model id", async () => {
+  const yaml = pairsYaml("coding", ["anthropic/claude-sonnet-4", "claude-sonnet-4"]);
+  await withTempConfig(yaml, async (configPath) => {
+    assert.throws(
+      () => loadConfig(configPath),
+      /expected "pairs\.coding\[1\]" to be a provider\/model id, got "claude-sonnet-4"/,
+    );
+  });
+});
+
+test("loadConfig accepts provider/model ids, including a deeper slash in the model segment", async () => {
+  const pair = ["openai/gpt-4o-mini/x", "anthropic/claude-sonnet-4"];
+  await withTempConfig(pairsYaml("default", pair), async (configPath) => {
+    assert.deepEqual(loadConfig(configPath).pairs.default, pair);
+  });
+});
+
+test("loadConfig and splitModelId reject the same model id shape", async () => {
+  const invalidId = "claude-sonnet-4";
+  const deeperSlashId = "openai/gpt-4o-mini/x";
+  const registry = {
+    find: () => undefined,
+    getApiKeyAndHeaders: async () => ({ ok: false, error: "unused" }),
+  };
+
+  await withTempConfig(
+    pairsYaml("default", [invalidId, deeperSlashId]),
+    async (configPath) => {
+      assert.throws(
+        () => loadConfig(configPath),
+        (error) => {
+          assert.match(error.message, /to be a provider\/model id/);
+          assert.match(error.message, /\/twins:scan/);
+          return true;
+        },
+      );
+    },
+  );
+
+  const rejected = await runSingleModel(invalidId, "hello", registry);
+  assert.match(rejected.error || "", /Invalid model id "claude-sonnet-4" \(expected provider\/model-id\)/);
+  assert.match(rejected.error || "", /\/twins:scan/);
+
+  const accepted = await runSingleModel(deeperSlashId, "hello", registry);
+  assert.match(accepted.error || "", /^Model not found: openai\/gpt-4o-mini\/x/);
 });
 
 test("loadConfig reports clear synthesis validation paths", async () => {
