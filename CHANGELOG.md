@@ -6,6 +6,12 @@ This project follows semantic versioning.
 
 ## Unreleased
 
+## [0.4.5]
+
+### Changed
+
+- Refresh the README: state the install-pin rule (the pin is the latest published release, i.e. the newest dated CHANGELOG section), document `/twins:config` as the starter path for `~/.pi/twins.yaml`, and name `.github/workflows/auto-release.yml` next to the **Release (manual)** workflow (DOT-4936).
+
 ## [0.4.4]
 
 ### Changed

@@ -35,7 +35,7 @@ Install the published npm package with Pi:
 pi install npm:pi-twins
 ```
 
-Pin a specific version:
+Pin a specific version. The pin is the latest published release — the newest dated section in [`CHANGELOG.md`](CHANGELOG.md); undated sections are not published yet:
 
 ```bash
 pi install npm:pi-twins@0.4.3
@@ -77,7 +77,7 @@ Enter a prompt when asked. Pi runs both models in parallel and synthesizes one a
 
 ## Configuration
 
-Create `~/.pi/twins.yaml`:
+Run `/twins:config` in Pi to create a starter `~/.pi/twins.yaml`, or write the file yourself:
 
 The IDs below are examples. Run `/twins:scan` to see the models currently available in your Pi session and use those IDs for your pairs.
 
@@ -100,7 +100,7 @@ synthesis:
 
 `synthesis.language` accepts `ja` or `en` and defaults to Japanese when omitted. `/twins:run` uses the configured language without prompting. The optional top-level `synthesis` block sets reusable defaults for the final answer; existing configs with only `pairs:` keep Japanese, balanced synthesis. `/twins:run` uses the `default` pair when present. If `default` is missing and multiple pairs are configured, it prompts you to choose one; with a single pair, that pair is used automatically.
 
-Run `/twins:config` to create a starter file, or `/twins:scan` to list models currently available from Pi's registry. If the registry returns no models, the command labels curated examples as a fallback and recommends configuring a provider. If Pi's registry cannot be queried, it labels that failure separately and recommends checking the Pi session before retrying; neither case presents the examples as live results.
+Run `/twins:scan` to list models currently available from Pi's registry. If the registry returns no models, the command labels curated examples as a fallback and recommends configuring a provider. If Pi's registry cannot be queried, it labels that failure separately and recommends checking the Pi session before retrying; neither case presents the examples as live results.
 
 ## Commands
 
@@ -157,7 +157,7 @@ npm version patch   # or minor / major
 git push
 ```
 
-After a version bump reaches `main`, an authorized release owner must manually run the **Release (manual)** workflow. Merging a PR does not create a tag or release and does not publish to npm.
+After a version bump reaches `main`, an authorized release owner must manually run the **Release (manual)** workflow (`.github/workflows/auto-release.yml`). Before releasing, date the `CHANGELOG.md` section for that version and move the install pin above to the same version; `npm run ci` fails if the pin and the newest dated section disagree. Merging a PR does not create a tag or release and does not publish to npm.
 
 See [`docs/release.md`](docs/release.md) for setup details.
 

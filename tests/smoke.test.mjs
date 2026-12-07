@@ -19,6 +19,11 @@ test("CHANGELOG keeps an undated Unreleased section ahead of dated releases", ()
 });
 
 test("README install pin matches the latest dated changelog release", () => {
+  assert.match(
+    readme,
+    /The pin is the latest published release — the newest dated section in \[`CHANGELOG\.md`\]/,
+    "README should state the install-pin rule above the pinned install command",
+  );
   const pinMatch = readme.match(/^pi install npm:pi-twins@([^\s]+)$/m);
   assert.ok(pinMatch, "README should document a pinned npm install version");
   const latestRelease = changelog.match(/^## \[([^\]]+)\] - \d{4}-\d{2}-\d{2}$/m);
@@ -36,6 +41,8 @@ test("README release flow requires a manual release after merging", () => {
   assert.match(commands, /^git push$/m);
   assert.doesNotMatch(commands, /push --tags/);
   assert.match(releaseSection[0], /manually run the \*\*Release \(manual\)\*\* workflow/i);
+  assert.match(releaseSection[0], /\.github\/workflows\/auto-release\.yml/);
+  assert.match(releaseSection[0], /Before releasing, date the `CHANGELOG\.md` section/);
   assert.match(releaseSection[0], /Merging a PR does not create a tag or release/);
 });
 
