@@ -32,6 +32,27 @@ If you cancel the “Create default config?” prompt in `/twins:run`, the comma
 
 ---
 
+## Invalid pair entry (`expected "pairs.<name>[<index>]" to be a provider/model id`)
+
+**Symptoms**
+
+- `/twins:run` reports the error instead of running the pair, and `twins_run` returns `isError: true`; no model is called
+- Message includes `Invalid pi-twins config at …/twins.yaml: expected "pairs.default[1]" to be a provider/model id, got "claude-sonnet-4"`
+
+**Cause**
+
+A pair entry is not shaped like `provider/model-id`: it has no slash (`claude-sonnet-4`), no provider (`/sonnet`), no model id (`anthropic/`), or is empty. The config loader rejects it before any model is called, so the run never reaches the `Both models failed` path.
+
+**Fix**
+
+1. Run `/twins:scan` and copy an **exact** registry-listed ID (format: `provider/model-id`).
+2. Replace the entry named in the error. The index is the entry's position in that pair, counting from `0`.
+3. Retry `/twins:run`.
+
+A deeper slash inside the model segment stays valid (`openai/gpt-4o-mini/x`); only a missing slash, a leading slash, or a trailing slash is rejected.
+
+---
+
 ## Model not found (`Model not found: …`)
 
 **Symptoms**
@@ -51,7 +72,7 @@ The model ID in `~/.pi/twins.yaml` is misspelled, outdated, or not registered in
 3. Confirm the provider is configured in Pi (API keys, auth) for that model.
 4. Retry the run.
 
-Model IDs must use a slash: `provider/model-id`. A bare name like `claude-sonnet-4` without a provider prefix will fail.
+Model IDs must use a slash: `provider/model-id`. A bare name like `claude-sonnet-4` without a provider prefix is rejected when the config loads, before any model is called.
 
 ---
 
