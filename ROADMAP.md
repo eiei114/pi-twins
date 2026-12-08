@@ -17,8 +17,8 @@ It is intentionally short, opinionated, and seed-oriented — not a feature wish
 
 | Item | Value |
 |---|---|
-| Repository package version | **0.4.4** (`package.json`) |
-| npm registry freshness | Not checked; do not infer it from the repository version. |
+| Repository package version | **0.4.6** (`package.json`) |
+| npm registry freshness | Last checked 2026-12-08: npm `latest` **0.4.6** (published `2026-12-08T01:20:33.350Z`; dist-tags `{ "latest": "0.4.6" }`); repository `package.json` **0.4.6**, newest `CHANGELOG.md` section `[0.4.6]`, newest GitHub Release `v0.4.6` (`2026-12-08T01:17:52Z`) — all match, no drift. `0.4.4`/`0.4.5` were bumped on `main` but never published (no entries in `npm view pi-twins time`); their changes shipped in `0.4.6`. |
 | Next maintenance target | Choose from the bounded candidates below; no release target is assigned. |
 | CI | `npm run ci` = typecheck + tests + Pi SDK smoke + `npm pack --dry-run` |
 | Release mechanism | npm Trusted Publishing via `auto-release.yml` → `publish.yml` |
@@ -44,7 +44,7 @@ It is intentionally short, opinionated, and seed-oriented — not a feature wish
 
 ### Known housekeeping (low priority)
 
-- Registry/release freshness needs an explicit check before selecting a release seed; it is not available from this local checkout alone.
+- Registry/release freshness was last checked 2026-12-08 (see **Current release status**). To repeat it, run `npm view pi-twins version`, `npm view pi-twins dist-tags --json`, `npm view pi-twins time --json` and `gh release list -R eiei114/pi-twins --limit 5`, then compare with `package.json`, the newest `CHANGELOG.md` section and the newest GitHub Release. Releases are manual (the **Release (manual)** workflow), so a repository version ahead of npm `latest` right after a version bump is the expected state — bumped but unreleased and unpublished — not drift; do not infer a publish is needed without an owner decision.
 - `docs/architecture.md` is still absent; the flow is described below as M-9.
 
 ---
