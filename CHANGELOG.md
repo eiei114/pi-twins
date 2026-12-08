@@ -6,6 +6,12 @@ This project follows semantic versioning.
 
 ## Unreleased
 
+## [0.4.6]
+
+### Fixed
+
+- Reject a pair entry that is not a `provider/model` id when the config loads, naming the pair, the entry index and `/twins:scan`, instead of letting `/twins:run` and `twins_run` fail both models first (DOT-4937).
+
 ## [0.4.5]
 
 ### Changed

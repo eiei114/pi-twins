@@ -52,6 +52,40 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/**
+ * Same shape rule `splitModelId` in lib/runner.ts applies: the id needs a
+ * provider before the first slash and a model id after the last one. A deeper
+ * slash inside the model segment stays valid.
+ */
+function isProviderModelId(modelId: string): boolean {
+  const idx = modelId.indexOf("/");
+  return idx !== -1 && idx !== 0 && modelId.lastIndexOf("/") !== modelId.length - 1;
+}
+
+/**
+ * Reject a pair entry that is not a provider/model id at config load, before a
+ * twin run starts. A pair that is not two strings keeps the schema error below,
+ * so only well-formed tuples are inspected here.
+ */
+function validatePairModelIds(configPath: string, repairPath: string, parsed: unknown): void {
+  if (!isObject(parsed) || !isObject(parsed.pairs)) return;
+
+  for (const [pairName, pair] of Object.entries(parsed.pairs)) {
+    if (!Array.isArray(pair) || pair.length !== 2) continue;
+    if (!pair.every((modelId) => typeof modelId === "string")) continue;
+
+    for (const [index, modelId] of pair.entries()) {
+      if (isProviderModelId(modelId)) continue;
+      throw new Error(
+        formatValidationError(
+          configPath,
+          `expected "pairs.${pairName}[${index}]" to be a provider/model id, got "${modelId}". Run /twins:scan and update ${repairPath} with valid provider/model IDs.`,
+        ),
+      );
+    }
+  }
+}
+
 function validateSynthesisConfigDetails(configPath: string, parsed: unknown): void {
   if (!isObject(parsed) || !isObject(parsed.synthesis)) return;
 
@@ -117,8 +151,11 @@ export function loadConfig(configPath?: string): TwinsConfig {
 
   validateSynthesisConfigDetails(path, parsed);
 
+  const repairPath = configPath === undefined ? "~/.pi/twins.yaml" : path;
+
+  validatePairModelIds(path, repairPath, parsed);
+
   if (!Check(TwinsConfigSchema, parsed)) {
-    const repairPath = configPath === undefined ? "~/.pi/twins.yaml" : path;
     throw new Error(
       formatValidationError(
         path,
