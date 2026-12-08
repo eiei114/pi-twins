@@ -6,6 +6,10 @@ This project follows semantic versioning.
 
 ## Unreleased
 
+### Changed
+
+- Update the Pi SDK development dependencies to 1.7.0, refresh the curated Pi SDK smoke report and re-verify the actual Pi host behavior (DOT-5098).
+
 ## [0.4.6]
 
 ### Fixed
