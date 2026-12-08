@@ -44,7 +44,7 @@ It is intentionally short, opinionated, and seed-oriented — not a feature wish
 
 ### Known housekeeping (low priority)
 
-- Registry/release freshness was last checked 2026-12-08 (see **Current release status**). To repeat it, run `npm view pi-twins version`, `npm view pi-twins dist-tags --json`, `npm view pi-twins time --json` and `gh release list -R eiei114/pi-twins --limit 5`, then compare with `package.json`, the newest `CHANGELOG.md` section and the newest GitHub Release. Releases are manual (the **Release (manual)** workflow), so a repository version ahead of npm `latest` right after a version bump is the expected released-but-unpublished state, not drift — do not infer a publish is needed without an owner decision.
+- Registry/release freshness was last checked 2026-12-08 (see **Current release status**). To repeat it, run `npm view pi-twins version`, `npm view pi-twins dist-tags --json`, `npm view pi-twins time --json` and `gh release list -R eiei114/pi-twins --limit 5`, then compare with `package.json`, the newest `CHANGELOG.md` section and the newest GitHub Release. Releases are manual (the **Release (manual)** workflow), so a repository version ahead of npm `latest` right after a version bump is the expected state — bumped but unreleased and unpublished — not drift; do not infer a publish is needed without an owner decision.
 - `docs/architecture.md` is still absent; the flow is described below as M-9.
 
 ---
