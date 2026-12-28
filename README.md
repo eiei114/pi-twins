@@ -38,7 +38,7 @@ pi install npm:pi-twins
 Pin a specific version. The pin is the latest published release — the newest dated section in [`CHANGELOG.md`](CHANGELOG.md); undated sections are not published yet:
 
 ```bash
-pi install npm:pi-twins@0.4.3
+pi install npm:pi-twins@0.4.7
 ```
 
 Install into the current project instead of your user Pi settings:
