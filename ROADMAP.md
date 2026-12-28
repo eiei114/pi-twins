@@ -17,7 +17,7 @@ It is intentionally short, opinionated, and seed-oriented — not a feature wish
 
 | Item | Value |
 |---|---|
-| Repository package version | **0.4.6** (`package.json`) |
+| Repository package version | **0.4.7** (`package.json`) |
 | npm registry freshness | Last checked 2026-12-08: npm `latest` **0.4.6** (published `2026-12-08T01:20:33.350Z`; dist-tags `{ "latest": "0.4.6" }`); repository `package.json` **0.4.6**, newest `CHANGELOG.md` section `[0.4.6]`, newest GitHub Release `v0.4.6` (`2026-12-08T01:17:52Z`) — all match, no drift. `0.4.4`/`0.4.5` were bumped on `main` but never published (no entries in `npm view pi-twins time`); their changes shipped in `0.4.6`. |
 | Next maintenance target | Choose from the bounded candidates below; no release target is assigned. |
 | CI | `npm run ci` = typecheck + tests + Pi SDK smoke + `npm pack --dry-run` |
